@@ -1,0 +1,29 @@
+<div class="container">
+    <h2>Cadastro</h2>
+    <form (ngSubmit)="onRegister()">
+        <div>
+            <label for="usuario">Usuário</label>
+            <input type="text" id="usuario" [(ngModel)]="usuario" name="usuario" required>
+        </div>
+        <div>
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" [(ngModel)]="senha" name="senha" required>
+        </div>
+        <div>
+            <label for="perfil">Perfil</label>
+            <select name="perfil" id="perfil" [(ngModel)]="perfil" >
+                <option value="USER">Usuário</option>
+                <option value="ADM">Administrador</option>
+            </select>
+        </div>
+        <button type="submit">Cadastrar</button>
+    </form>
+    <div *ngIf="successMessage" class="success-message">
+        {{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="error-message">
+        {{errorMessage}}
+    </div>
+    <p>Já tem uma conta?  <a routerLink="/login">Faça login aqui!!</a></p>
+
+</div>
